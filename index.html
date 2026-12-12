@@ -107,10 +107,12 @@
 
     <section class="page" id="tutor">
       <p class="eyebrow">NEXORA / TUTORÍA</p><h1>Pregunta. Descubre. <span>Comprende.</span></h1>
-      <div class="chat surface"><div class="chat-head"><div><h2>✧ NEXORA AI</h2><small class="muted">Interfaz inicial de tutoría</small></div><span class="status-dot">Prototipo</span></div>
-        <div id="messages" class="messages" aria-live="polite"><div class="bubble assistant">¡Hola! Soy el espacio de tutoría de NEXORA. En esta primera versión puedo ayudarte con una guía de cómo estudiar, pero todavía no estoy conectado a un servicio de inteligencia artificial real.</div></div>
-        <form id="chat-form"><label class="sr-only" for="chat-input">Escribe tu pregunta</label><input id="chat-input" maxlength="500" placeholder="Escribe tu pregunta..." autocomplete="off"><button class="primary" type="submit">Enviar ↗</button></form>
-        <p class="muted tiny">La conexión con un modelo de IA real requiere configurar un servicio seguro en el servidor. No escribas datos personales.</p>
+      <div class="chat surface"><div class="chat-head"><div><h2>✧ NEXORA AI</h2><small class="muted">Tu tutor inteligente · Gemini</small></div><span class="status-dot" id="ai-status">Preparando IA</span></div>
+        <div class="chat-toolbar"><span class="muted tiny">Conversación privada en esta sesión</span><button class="text-button" id="new-chat" type="button">＋ Nuevo chat</button></div>
+        <div id="messages" class="messages" aria-live="polite" aria-label="Conversación"><div class="bubble assistant">¡Hola! Soy NEXORA AI, tu tutor de aprendizaje. Puedo explicar temas paso a paso, ayudarte con ejercicios, programación, idiomas y mucho más. ¿Qué te gustaría aprender hoy?</div></div>
+        <div id="chat-error" class="chat-error" role="status" hidden></div>
+        <form id="chat-form"><label class="sr-only" for="chat-input">Escribe tu pregunta</label><textarea id="chat-input" maxlength="3000" rows="2" placeholder="Pregúntame lo que quieras aprender..." autocomplete="off" required></textarea><button class="primary" id="send-chat" type="submit">Enviar ↗</button></form>
+        <p class="muted tiny">No compartas contraseñas, dirección, teléfono ni información privada. Las conversaciones de esta versión se mantienen solo durante esta sesión.</p>
       </div>
     </section>
 
