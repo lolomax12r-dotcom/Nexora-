@@ -16,6 +16,7 @@
       <button data-page="inicio" class="active">Inicio</button>
       <button data-page="academia">Academia</button>
       <button data-page="practica">Práctica</button>
+      <button data-page="progreso">Progress</button>
       <button data-page="comunidad">Comunidad</button>
       <button data-page="biblioteca">Biblioteca</button>
       <button data-page="tutor">NEXORA AI</button>
@@ -36,16 +37,34 @@
         </div>
         <div class="orb" aria-hidden="true"><div class="orb-core">N<small>EXPANDE TU MENTE</small></div></div>
       </div>
-      <div class="section-title"><p class="eyebrow">TU ESPACIO DE CRECIMIENTO</p><h2>Todo para <span>evolucionar.</span></h2></div>
-      <div class="cards">
-        <button class="card featured" data-target="tutor"><b>✧ TUTORÍA</b><h3>NEXORA AI</h3><p>Explora una experiencia de tutoría y conoce las herramientas de aprendizaje.</p><span class="card-link">Abrir tutoría ↗</span></button>
-        <button class="card" data-target="academia"><b>▤ ACADEMIA</b><h3>Aprende</h3><p>Descubre cursos y rutas para desarrollar habilidades.</p><span class="card-link">Explorar ↗</span></button>
-        <button class="card" data-target="practica"><b>⌁ PRÁCTICA</b><h3>Entrena</h3><p>Refuerza lo aprendido con ejercicios y retos.</p><span class="card-link">Practicar ↗</span></button>
-        <button class="card" data-target="comunidad"><b>◎ COMUNIDAD</b><h3>Comparte</h3><p>Publica ideas y conoce proyectos de aprendizaje.</p><span class="card-link">Entrar ↗</span></button>
-        <button class="card" data-target="biblioteca"><b>▧ BIBLIOTECA</b><h3>Descubre</h3><p>Guarda y consulta recursos útiles.</p><span class="card-link">Ver recursos ↗</span></button>
+      <div class="module-heading"><p class="eyebrow">EXPLORA EL UNIVERSO NEXORA</p><h2>Un ecosistema para <span>evolucionar.</span></h2></div>
+      <div class="module-grid">
+        <button class="module-card" data-target="tutor">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7c-5-5-14-1-14 7-7 3-7 14 0 17-1 8 8 12 14 7M24 7c5-5 14-1 14 7 7 3 7 14 0 17 1 8-8 12-14 7M24 7v31M16 17c4 0 6 3 6 6M32 17c-4 0-6 3-6 6M16 31c4 0 6-2 6-5M32 31c-4 0-6-2-6-5"/></svg>
+          <strong>NEXORA AI</strong><span>Tutor inteligente personal.</span>
+        </button>
+        <button class="module-card" data-target="academia">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m4 16 20-10 20 10-20 10L4 16ZM12 21v10c7 7 17 7 24 0V21M44 17v14"/></svg>
+          <strong>NEXORA<br>ACADEMY</strong><span>Cursos y formación.</span>
+        </button>
+        <button class="module-card" data-target="comunidad">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="7"/><circle cx="34" cy="17" r="6"/><path d="M3 40c0-9 6-14 14-14s14 5 14 14M30 28c8-2 15 3 15 11"/></svg>
+          <strong>NEXORA<br>COMMUNITY</strong><span>Comunidad educativa.</span>
+        </button>
+        <button class="module-card" data-target="practica">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 9h28v7a14 14 0 0 1-28 0V9ZM10 13H4v5c0 7 5 10 12 10M38 13h6v5c0 7-5 10-12 10M24 30v8M15 42h18M18 38h12"/></svg>
+          <strong>NEXORA LEVEL</strong><span>Retos, puntos y logros.</span>
+        </button>
+        <button class="module-card" data-target="progreso">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 29 17 17l8 7L43 6M8 36v6M17 31v11M26 33v9M35 27v15M44 22v20"/></svg>
+          <strong>NEXORA<br>PROGRESS</strong><span>Historial de aprendizaje.</span>
+        </button>
+        <button class="module-card" data-target="biblioteca">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6v36M17 8v34M27 8v34M36 9l8 32"/></svg>
+          <strong>NEXORA LIBRARY</strong><span>Biblioteca de conocimientos.</span>
+        </button>
       </div>
-      <div class="section-title"><p class="eyebrow">TU PROGRESO</p><h2>Un paso a la vez.</h2></div>
-      <div class="progress-panel"><div><strong id="progress-count">0</strong><span>actividades completadas en este dispositivo</span></div><div class="progress-track"><span id="progress-bar"></span></div><button class="text-button" data-target="practica">Continuar aprendiendo →</button></div>
+      <div class="module-scroll" aria-hidden="true"><span>↓</span></div>
     </section>
 
     <section class="page" id="academia">
@@ -58,6 +77,13 @@
       <p class="eyebrow">NEXORA / PRÁCTICA</p><h1>Aprender haciendo. <span>Evolucionar.</span></h1>
       <p class="lead">Pequeños retos para comprobar lo que vas aprendiendo.</p>
       <div id="exercise-list" class="cards content-grid"></div>
+    </section>
+
+    <section class="page" id="progreso">
+      <p class="eyebrow">NEXORA / PROGRESS</p><h1>Tu camino de <span>aprendizaje.</span></h1>
+      <p class="lead">Consulta el avance registrado en este dispositivo.</p>
+      <div class="progress-panel"><div><strong id="progress-count">0</strong><span>actividades completadas</span></div><div class="progress-track"><span id="progress-bar"></span></div><button class="text-button" data-target="practica">Seguir practicando →</button></div>
+      <div class="surface" style="margin-top:18px"><h2>Tu historial</h2><p class="muted">Completa retos en NEXORA LEVEL para ver cómo avanzas aquí.</p><div id="progress-history" class="stack"></div></div>
     </section>
 
     <section class="page" id="comunidad">
