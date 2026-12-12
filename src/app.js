@@ -56,7 +56,17 @@ function renderPosts(){
   if(!posts.length){root.innerHTML='<div class="empty-state">Todavía no hay publicaciones. ¡Puedes iniciar la conversación!</div>';return}
   [...posts].reverse().forEach(post=>{const article=document.createElement("article");article.className="post";const name=document.createElement("strong");name.textContent=post.name;const body=document.createElement("p");body.textContent=post.text;const date=document.createElement("time");date.textContent=new Date(post.date).toLocaleString("es-CO",{dateStyle:"medium",timeStyle:"short"});article.append(name,body,date);root.append(article)});
 }
-function renderProgress(){$("#progress-count").textContent=completed.length;$("#progress-bar").style.width=Math.min(100,completed.length/Math.max(exercises.length,1)*100)+"%"}
+function renderProgress(){
+  $("#progress-count").textContent=completed.length;
+  $("#progress-bar").style.width=Math.min(100,completed.length/Math.max(exercises.length,1)*100)+"%";
+  const history=$("#progress-history");
+  if(history){
+    history.replaceChildren();
+    const done=completed.map(index=>exercises[index]).filter(Boolean);
+    if(!done.length){history.innerHTML='<div class="empty-state">Aún no has completado retos.</div>'}
+    else done.forEach(item=>{const row=document.createElement("div");row.className="post";const title=document.createElement("strong");title.textContent="✓ "+item.title;row.append(title);history.append(row)});
+  }
+}
 function setAccent(color){document.documentElement.style.setProperty("--accent",color);document.documentElement.style.setProperty("--accent-soft",color+"22");$("#theme").value=color}
 const savedAccent=store.get("accent","#9b6cff");setAccent(savedAccent);
 $("#theme").addEventListener("input",e=>setAccent(e.target.value));
