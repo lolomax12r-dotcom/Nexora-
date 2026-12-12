@@ -86,7 +86,22 @@ function applyModule(id,visible){const nav=$('[data-page="'+id+'"]');const secti
 $("#save-permissions").addEventListener("click",()=>{$$("[data-module]").forEach(input=>store.set("module:"+input.dataset.module,input.checked));store.set("allowPosts",$("#allow-posts").checked);$("#post-form").hidden=!$("#allow-posts").checked;$("#permission-status").textContent="Controles guardados en este navegador."});
 $("#post-form").addEventListener("submit",e=>{e.preventDefault();if(!store.get("allowPosts",true))return;const name=$("#post-name").value.trim(),text=$("#post-text").value.trim();if(!name||!text)return;posts.push({name,text,date:new Date().toISOString()});store.set("posts",posts);renderPosts();e.target.reset()});
 if(!store.get("allowPosts",true))$("#post-form").hidden=true;
-const aiHistory=[];
+const AI_MEMORY_KEY="aiConversation";
+const aiHistory=store.get(AI_MEMORY_KEY,[]);
+function saveAiHistory(){
+  store.set(AI_MEMORY_KEY,aiHistory.slice(-12));
+}
+function restoreAiHistory(){
+  $("#messages").replaceChildren();
+  if(!aiHistory.length){
+    addChatBubble("assistant","¡Hola! Soy NEXORA AI. Puedo recordar el contexto de esta conversación en este navegador. ¿Qué te gustaría aprender hoy?");
+    return;
+  }
+  aiHistory.forEach(item=>{
+    const text=Array.isArray(item.parts)?item.parts.map(part=>typeof part.text==="string"?part.text:"").join("\\n"):"";
+    if(text.trim())addChatBubble(item.role==="user"?"user":"assistant",text);
+  });
+}
 function addChatBubble(role,text){
   const bubble=document.createElement("div");
   bubble.className="bubble "+(role==="user"?"user":"assistant");
@@ -103,6 +118,7 @@ function setAiBusy(busy){
 }
 $("#new-chat").addEventListener("click",()=>{
   aiHistory.length=0;
+  saveAiHistory();
   $("#messages").replaceChildren();
   addChatBubble("assistant","¡Empezamos de nuevo! Soy NEXORA AI. Cuéntame qué tema quieres aprender y lo exploramos paso a paso.");
   $("#chat-error").hidden=true;
@@ -115,6 +131,7 @@ $("#chat-form").addEventListener("submit",async e=>{
   $("#chat-error").hidden=true;
   addChatBubble("user",value);
   aiHistory.push({role:"user",parts:[{text:value}]});
+  saveAiHistory();
   input.value="";
   setAiBusy(true);
   const thinking=addChatBubble("assistant","Estoy preparando tu respuesta…");
@@ -129,10 +146,13 @@ $("#chat-form").addEventListener("submit",async e=>{
     if(!data.reply)throw new Error("La IA no devolvió una respuesta. Inténtalo otra vez.");
     thinking.textContent=data.reply;
     aiHistory.push({role:"model",parts:[{text:data.reply}]});
+    while(aiHistory.length>12)aiHistory.shift();
+    saveAiHistory();
     $("#ai-status").textContent="En línea";
   }catch(error){
     thinking.remove();
     aiHistory.pop();
+    saveAiHistory();
     const message=error.message||"Ocurrió un error al conectar.";
     $("#chat-error").textContent=message;
     $("#chat-error").hidden=false;
@@ -143,4 +163,5 @@ $("#chat-form").addEventListener("submit",async e=>{
   }
 });
 $("#ai-status").textContent="Conexión pendiente";
+restoreAiHistory();
 renderCourses();renderResources();renderExercises();renderPosts();renderProgress();
