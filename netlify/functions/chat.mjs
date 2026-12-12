@@ -34,12 +34,20 @@ export default async (request) => {
     return json({ error: "Envía un nuevo mensaje para continuar." }, 400);
   }
 
+  const mode = ["normal", "profesor", "examen"].includes(body.mode) ? body.mode : "normal";
+  const modeInstructions = {
+    normal: "",
+    profesor: "\\n\\nMODO PROFESOR: Actúa como un profesor paciente. Estructura la respuesta en: objetivo de la clase, explicación por pasos, ejemplo sencillo, errores comunes y resumen. Termina con una pregunta breve para comprobar comprensión. Adapta la profundidad al nivel del estudiante.",
+    examen: "\\n\\nMODO EXAMEN: Actúa como entrenador de evaluación. Si el usuario no ha indicado tema o nivel, pregúntalos primero. Después plantea una pregunta cada vez y espera la respuesta antes de mostrar la solución. Corrige con respeto, explica brevemente y lleva una puntuación orientativa dentro de la conversación. No des todas las respuestas de una vez."
+  };
+  const systemInstruction = SYSTEM_INSTRUCTION + modeInstructions[mode];
+
   try {
     const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        system_instruction: { parts: [{ text: systemInstruction }] },
         contents: messages,
         generationConfig: { temperature: 0.65, maxOutputTokens: 1200 }
       })
