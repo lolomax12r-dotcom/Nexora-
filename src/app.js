@@ -86,5 +86,61 @@ function applyModule(id,visible){const nav=$('[data-page="'+id+'"]');const secti
 $("#save-permissions").addEventListener("click",()=>{$$("[data-module]").forEach(input=>store.set("module:"+input.dataset.module,input.checked));store.set("allowPosts",$("#allow-posts").checked);$("#post-form").hidden=!$("#allow-posts").checked;$("#permission-status").textContent="Controles guardados en este navegador."});
 $("#post-form").addEventListener("submit",e=>{e.preventDefault();if(!store.get("allowPosts",true))return;const name=$("#post-name").value.trim(),text=$("#post-text").value.trim();if(!name||!text)return;posts.push({name,text,date:new Date().toISOString()});store.set("posts",posts);renderPosts();e.target.reset()});
 if(!store.get("allowPosts",true))$("#post-form").hidden=true;
-$("#chat-form").addEventListener("submit",e=>{e.preventDefault();const input=$("#chat-input"),value=input.value.trim();if(!value)return;const messages=$("#messages");const user=document.createElement("div");user.className="bubble user";user.textContent=value;messages.append(user);const answer=document.createElement("div");answer.className="bubble assistant";answer.textContent="Gracias por tu pregunta. La tutoría con IA todavía no está conectada. Mientras tanto, intenta dividir tu duda en partes, identifica qué concepto no entiendes y busca un ejemplo. En una siguiente etapa conectaremos un servicio de IA de forma segura.";messages.append(answer);input.value="";messages.scrollTop=messages.scrollHeight});
+const aiHistory=[];
+function addChatBubble(role,text){
+  const bubble=document.createElement("div");
+  bubble.className="bubble "+(role==="user"?"user":"assistant");
+  bubble.textContent=text;
+  $("#messages").append(bubble);
+  $("#messages").scrollTop=$("#messages").scrollHeight;
+  return bubble;
+}
+function setAiBusy(busy){
+  $("#send-chat").disabled=busy;
+  $("#chat-input").disabled=busy;
+  $("#send-chat").textContent=busy?"Pensando…":"Enviar ↗";
+  $("#ai-status").textContent=busy?"Pensando":"En línea";
+}
+$("#new-chat").addEventListener("click",()=>{
+  aiHistory.length=0;
+  $("#messages").replaceChildren();
+  addChatBubble("assistant","¡Empezamos de nuevo! Soy NEXORA AI. Cuéntame qué tema quieres aprender y lo exploramos paso a paso.");
+  $("#chat-error").hidden=true;
+  $("#chat-input").focus();
+});
+$("#chat-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const input=$("#chat-input"),value=input.value.trim();
+  if(!value||$("#send-chat").disabled)return;
+  $("#chat-error").hidden=true;
+  addChatBubble("user",value);
+  aiHistory.push({role:"user",parts:[{text:value}]});
+  input.value="";
+  setAiBusy(true);
+  const thinking=addChatBubble("assistant","Estoy preparando tu respuesta…");
+  try{
+    const response=await fetch("/.netlify/functions/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:aiHistory.slice(-12)})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"No pude conectar con NEXORA AI. Inténtalo de nuevo.");
+    if(!data.reply)throw new Error("La IA no devolvió una respuesta. Inténtalo otra vez.");
+    thinking.textContent=data.reply;
+    aiHistory.push({role:"model",parts:[{text:data.reply}]});
+    $("#ai-status").textContent="En línea";
+  }catch(error){
+    thinking.remove();
+    aiHistory.pop();
+    const message=error.message||"Ocurrió un error al conectar.";
+    $("#chat-error").textContent=message;
+    $("#chat-error").hidden=false;
+    $("#ai-status").textContent="Conexión pendiente";
+  }finally{
+    setAiBusy(false);
+    input.focus();
+  }
+});
+$("#ai-status").textContent="Conexión pendiente";
 renderCourses();renderResources();renderExercises();renderPosts();renderProgress();
