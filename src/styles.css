@@ -23,3 +23,11 @@
 .chat-error{margin-top:10px;padding:11px 13px;border:1px solid #b85c6b66;background:#b85c6b12;color:#ffc2ca;border-radius:9px;font-size:12px;line-height:1.5}
 .chat button:disabled,.chat textarea:disabled{opacity:.65;cursor:wait}
 @media(max-width:650px){.chat-toolbar{align-items:flex-start}.chat form{flex-direction:row;align-items:flex-end}.chat form textarea{width:100%}.chat form .primary{align-self:stretch}}
+
+/* NEXORA AI learning mode selector */
+.ai-modes{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 5px}
+.ai-mode{padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:#ffffff08;color:var(--muted);font-size:12px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
+.ai-mode:hover,.ai-mode.active{border-color:var(--accent);background:var(--accent-soft);color:#fff}
+.ai-mode:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mode-description{margin:7px 0 12px;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:420px){.ai-modes{display:grid;grid-template-columns:1fr}.ai-mode{text-align:left}}
