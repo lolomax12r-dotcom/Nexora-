@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="NEXORA: aprende, crea y evoluciona.">
+  <title>NEXORA — Aprende sin límites</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"> <span class="mark">N</span> NEXORA</a>
+    <nav id="nav">
+      <button data-page="inicio" class="active">Inicio</button>
+      <button data-page="academia">Academia</button>
+      <button data-page="practica">Práctica</button>
+      <button data-page="comunidad">Comunidad</button>
+      <button data-page="biblioteca">Biblioteca</button>
+    </nav>
+    <button class="admin" id="admin">✦ Panel</button>
+    <button class="menu" id="menu" aria-label="Abrir menú">☰</button>
+  </header>
+  <main>
+    <section class="page active" id="inicio">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">EL CONOCIMIENTO NO TIENE FRONTERAS</p>
+          <h1>Tu futuro empieza<br>con <span>una idea.</span></h1>
+          <p class="lead">Aprende, enseña y desarrolla todo tu potencial en un ecosistema educativo preparado para crecer contigo.</p>
+          <button class="primary" data-target="academia">Explorar academia ↗</button>
+          <button class="secondary" data-target="tutor">Conocer NEXORA AI ✧</button>
+        </div>
+        <div class="orb"><div class="orb-core">N<small>EXPANDE TU MENTE</small></div></div>
+      </div>
+      <div class="section-title"><p class="eyebrow">TU ESPACIO DE CRECIMIENTO</p><h2>Todo para <span>evolucionar.</span></h2></div>
+      <div class="cards">
+        <button class="card featured" data-target="tutor"><b>✧ NEXORA AI</b><h3>Tu tutor inteligente</h3><p>Un espacio para resolver dudas y aprender con ayuda de inteligencia artificial.</p>↗</button>
+        <button class="card" data-target="academia"><b>▤ ACADEMIA</b><h3>Aprende</h3><p>Cursos y rutas para descubrir nuevas habilidades.</p>↗</button>
+        <button class="card" data-target="practica"><b>⌁ PRÁCTICA</b><h3>Entrena</h3><p>Refuerza lo aprendido con ejercicios y retos.</p>↗</button>
+        <button class="card" data-target="comunidad"><b>◎ COMUNIDAD</b><h3>Conecta</h3><p>Comparte ideas y aprende con otras personas.</p>↗</button>
+        <button class="card" data-target="biblioteca"><b>▧ BIBLIOTECA</b><h3>Descubre</h3><p>Organiza materiales y recursos útiles.</p>↗</button>
+      </div>
+    </section>
+    <section class="page" id="academia"><p class="eyebrow">NEXORA / ACADEMIA</p><h1>Explora. Aprende. <span>Crece.</span></h1><div class="empty"><h2>Tu academia está tomando forma</h2><p>Próximamente encontrarás cursos, lecciones y rutas de aprendizaje.</p><small>MÓDULO EN DESARROLLO</small></div></section>
+    <section class="page" id="practica"><p class="eyebrow">NEXORA / PRÁCTICA</p><h1>Aprender haciendo. <span>Evolucionar.</span></h1><div class="empty"><h2>El espacio de práctica viene en camino</h2><p>Estamos preparando retos, ejercicios y evaluaciones.</p><small>MÓDULO EN DESARROLLO</small></div></section>
+    <section class="page" id="comunidad"><p class="eyebrow">NEXORA / COMUNIDAD</p><h1>Las ideas crecen <span>juntas.</span></h1><div class="empty"><h2>Una comunidad por construir</h2><p>Pronto podrás compartir proyectos y colaborar.</p><small>MÓDULO EN DESARROLLO</small></div></section>
+    <section class="page" id="biblioteca"><p class="eyebrow">NEXORA / BIBLIOTECA</p><h1>Tu conocimiento, <span>organizado.</span></h1><div class="empty"><h2>Tu biblioteca está en preparación</h2><p>Pronto podrás guardar y consultar recursos.</p><small>MÓDULO EN DESARROLLO</small></div></section>
+    <section class="page" id="tutor"><p class="eyebrow">NEXORA / INTELIGENCIA ARTIFICIAL</p><h1>Pregunta. Descubre. <span>Comprende.</span></h1><div class="chat"><h3>✧ NEXORA AI <small>Prototipo de interfaz</small></h3><div id="messages">¡Hola! Este es el espacio de tutoría de NEXORA. La conexión con una IA real se añadirá en una próxima etapa.</div><form id="chat-form"><input id="chat-input" placeholder="Escribe tu pregunta..." autocomplete="off"><button class="primary">Enviar ↗</button></form></div></section>
+    <section class="page" id="panel"><p class="eyebrow">NEXORA / CONTROL CENTRAL</p><h1>Panel de <span>administración.</span></h1><div class="cards admin-cards"><div class="card"><h3>THEME STUDIO</h3><p>Cambia el color de acento de la interfaz.</p><input type="color" id="theme" value="#9b6cff"><button class="primary" id="save-theme">Guardar tema</button><small id="theme-status">El tema se guarda en este navegador.</small></div><div class="card"><h3>Gestión de contenido</h3><p>Los avisos, cursos y publicaciones se añadirán en próximas versiones.</p><small>MÓDULO EN DESARROLLO</small></div><div class="card"><h3>Seguridad y permisos</h3><p>La autenticación y los permisos reales aún no están conectados.</p><small>MÓDULO EN DESARROLLO</small></div></div><p class="warning">Este panel es un prototipo visual, no un área protegida. No introduzcas contraseñas ni datos privados.</p></section>
+  </main>
+  <footer><b>NEXORA</b><span>El conocimiento nos conecta.</span><span>© 2026 NEXORA · Primera versión</span></footer>
+  <script src="src/app.js"></script>
+</body>
+</html>
