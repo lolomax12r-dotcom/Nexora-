@@ -116,6 +116,21 @@ function setAiBusy(busy){
   $("#send-chat").textContent=busy?"Pensando…":"Enviar ↗";
   $("#ai-status").textContent=busy?"Pensando":"En línea";
 }
+let aiMode="normal";
+const modeDescriptions={
+  normal:"Pregunta libremente y aprende a tu ritmo.",
+  profesor:"Tu tutor organizará una clase con explicación, ejemplos y un pequeño resumen.",
+  examen:"Practica con preguntas una por una; responde y recibirás corrección y puntuación orientativa."
+};
+$("[data-ai-mode]").forEach(button=>button.addEventListener("click",()=>{
+  aiMode=button.dataset.aiMode;
+  $("[data-ai-mode]").forEach(item=>{
+    const active=item.dataset.aiMode===aiMode;
+    item.classList.toggle("active",active);
+    item.setAttribute("aria-pressed",String(active));
+  });
+  $("#mode-description").textContent=modeDescriptions[aiMode];
+}));
 $("#new-chat").addEventListener("click",()=>{
   aiHistory.length=0;
   saveAiHistory();
@@ -139,7 +154,7 @@ $("#chat-form").addEventListener("submit",async e=>{
     const response=await fetch("/.netlify/functions/chat",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({messages:aiHistory.slice(-12)})
+      body:JSON.stringify({messages:aiHistory.slice(-12),mode:aiMode})
     });
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.error||"No pude conectar con NEXORA AI. Inténtalo de nuevo.");
