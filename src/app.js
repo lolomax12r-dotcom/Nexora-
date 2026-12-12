@@ -25,16 +25,17 @@ let courses=store.get("courses",defaults.courses),resources=store.get("resources
 let exercises=store.get("exercises",defaults.exercises),posts=store.get("posts",[]);
 let completed=store.get("completed",[]);
 function showPage(id){
+  if(id==="tutor"){id="inicio";setTimeout(()=>$("#chat-panel")?.scrollIntoView({behavior:"smooth",block:"start"}),80);}
   const target=$("#"+id);if(!target||target.dataset.disabled==="true")return;
   $$(".page").forEach(page=>page.classList.toggle("active",page.id===id));
   $$("[data-page]").forEach(button=>button.classList.toggle("active",button.dataset.page===id));
-  $("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false");
+  $("#nav").classList.remove("open");$(".sidebar").classList.remove("mobile-open");$("#menu").setAttribute("aria-expanded","false");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $$("[data-page]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
 $$("[data-target]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.target)));
 $("#admin").addEventListener("click",()=>showPage("panel"));
-$("#menu").addEventListener("click",()=>{const open=$("#nav").classList.toggle("open");$("#menu").setAttribute("aria-expanded",String(open))});
+$("#menu").addEventListener("click",()=>{const sidebar=$(".sidebar");const open=sidebar.classList.toggle("mobile-open");$("#menu").setAttribute("aria-expanded",String(open))});
 $(".brand").addEventListener("click",e=>{e.preventDefault();showPage("inicio")});
 function renderCourses(){
   const root=$("#course-list");root.replaceChildren();
@@ -122,7 +123,8 @@ const modeDescriptions={
   profesor:"Tu tutor organizará una clase con explicación, ejemplos y un pequeño resumen.",
   examen:"Practica con preguntas una por una; responde y recibirás corrección y puntuación orientativa."
 };
-$("[data-ai-mode]").forEach(button=>button.addEventListener("click",()=>{
+$("[data-ai-jump]").forEach(button=>button.addEventListener("click",()=>{aiMode=button.dataset.aiJump;$("[data-ai-mode=\""+aiMode+"\"]")?.click();$("#chat-panel").scrollIntoView({behavior:"smooth",block:"start"});}));
+$("[data-ai-mode]") && $("[data-ai-mode]").forEach(button=>button.addEventListener("click",()=>{
   aiMode=button.dataset.aiMode;
   $("[data-ai-mode]").forEach(item=>{
     const active=item.dataset.aiMode===aiMode;
