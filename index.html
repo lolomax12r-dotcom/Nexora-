@@ -108,7 +108,13 @@
     <section class="page" id="tutor">
       <p class="eyebrow">NEXORA / TUTORÍA</p><h1>Pregunta. Descubre. <span>Comprende.</span></h1>
       <div class="chat surface"><div class="chat-head"><div><h2>✧ NEXORA AI</h2><small class="muted">Tu tutor inteligente · Gemini</small></div><span class="status-dot" id="ai-status">Preparando IA</span></div>
-        <div class="chat-toolbar"><span class="muted tiny">Contexto de conversación durante esta sesión</span><button class="text-button" id="new-chat" type="button">＋ Nuevo chat</button></div>
+        <div class="chat-toolbar"><span class="muted tiny">Elige cómo quieres aprender</span><button class="text-button" id="new-chat" type="button">＋ Nuevo chat</button></div>
+        <div class="ai-modes" role="group" aria-label="Modo de aprendizaje">
+          <button type="button" class="ai-mode active" data-ai-mode="normal" aria-pressed="true">✧ Chat libre</button>
+          <button type="button" class="ai-mode" data-ai-mode="profesor" aria-pressed="false">▤ Modo profesor</button>
+          <button type="button" class="ai-mode" data-ai-mode="examen" aria-pressed="false">◎ Modo examen</button>
+        </div>
+        <p class="mode-description" id="mode-description">Pregunta libremente y aprende a tu ritmo.</p>
         <div id="messages" class="messages" aria-live="polite" aria-label="Conversación"><div class="bubble assistant">¡Hola! Soy NEXORA AI, tu tutor de aprendizaje. Puedo explicar temas paso a paso, ayudarte con ejercicios, programación, idiomas y mucho más. ¿Qué te gustaría aprender hoy?</div></div>
         <div id="chat-error" class="chat-error" role="status" hidden></div>
         <form id="chat-form"><label class="sr-only" for="chat-input">Escribe tu pregunta</label><textarea id="chat-input" maxlength="3000" rows="2" placeholder="Pregúntame lo que quieras aprender..." autocomplete="off" required></textarea><button class="primary" id="send-chat" type="submit">Enviar ↗</button></form>
